@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLANORA | Event Management</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080d18;
+  --sidebar: #0d1424;
+  --panel: #111c30;
+  --panel2: #15233a;
+  --border: #26354d;
+  --text: #edf3ff;
+  --muted: #8b9bb5;
+  --green: #55d6a4;
+  --blue: #6c8cff;
+  --red: #ff6b78;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 0 12px;
+}
+
+.logo span { color: var(--green); }
+
+.tagline {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 8px 12px 35px;
+}
+
+.nav-title {
+  color: #62718b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 12px 12px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: #1a2b42;
+  color: var(--green);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding: 18px 10px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 4%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.topbar-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #203d48;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 0 0 9px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  border: 0;
+  background: var(--green);
+  color: #071a17;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.btn:hover { background: #77e9bd; }
+
+.btn-secondary {
+  background: #1b2b43;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: #3b1c2a;
+  color: #ff9ba4;
+  border: 1px solid #673044;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-bottom: 30px;
+}
+
+.stat-card, .panel, .event-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.stat-card {
+  padding: 22px;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #203b3b;
+  color: var(--green);
+  font-size: 17px;
+}
+
+.stat-number {
+  font-size: 30px;
+  font-weight: 800;
+  margin-top: 17px;
+}
+
+.stat-note {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.panel {
+  padding: 23px;
+  margin-bottom: 22px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.event-card {
+  padding: 19px;
+  transition: .2s;
+}
+
+.event-card:hover {
+  border-color: #55d6a4;
+  transform: translateY(-2px);
+}
+
+.event-cover {
+  height: 95px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #193b46, #29335d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.event-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.event-meta {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+}
+
+.event-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.small-btn {
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 0;
+  font-size: 11px;
+  font-weight: 700;
+  background: #203a40;
+  color: var(--green);
+}
+
+.small-btn.delete {
+  background: #3b1c2a;
+  color: #ff9ba4;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #193b34;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 15px;
+  color: var(--muted);
+}
+
+.empty-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full { grid-column: 1 / -1; }
+
+.field label {
+  color: #b4c2d8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  background: #0b1424;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  outline: none;
+}
+
+.field input:focus, .field textarea:focus {
+  border-color: var(--green);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+th, td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 12px;
+}
+
+th { color: var(--muted); }
+
+td { color: #dce6f5; }
+
+.hidden { display: none !important; }
+
+.back-btn {
+  margin-bottom: 20px;
+}
+
+.detail-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.detail-box {
+  background: #0b1424;
+  padding: 15px;
+  border-radius: 9px;
+}
+
+.detail-box small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 7px;
+}
+
+.detail-box strong { font-size: 13px; }
+
+.footer {
+  color: #596984;
+  text-align: center;
+  font-size: 10px;
+  padding: 25px 0;
+}
+
+@media(max-width: 850px) {
+  .sidebar { width: 190px; }
+  .main { padding: 25px 20px; }
+  .stats { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 600px) {
+  .app { display: block; }
+  .sidebar {
+    width: 100%;
+    padding: 17px;
+    display: block;
+  }
+  .tagline { padding-bottom: 15px; }
+  .nav-title, .sidebar-bottom { display: none; }
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+  .nav-btn {
+    width: auto;
+    white-space: nowrap;
+    margin: 0;
+    padding: 10px;
+  }
+  .main { padding: 22px 15px; }
+  .event-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .detail-info { grid-template-columns: 1fr; }
+  h1 { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">PLAN<span>ORA</span></div>
+  <div class="tagline">EVERY EVENT. PERFECTLY PLANNED.</div>
+
+  <div class="nav-title">WORKSPACE</div>
+  <nav>
+    <button class="nav-btn active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+    <button class="nav-btn" onclick="showPage('events',this)">▣ My Events</button>
+    <button class="nav-btn" onclick="showPage('registrations',this)">♙ Registrations</button>
+    <button class="nav-btn" onclick="showPage('create',this)">＋ Create Event</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <strong style="color:#55d6a4">PLANORA</strong><br>
+    Organizer Workspace<br>
+    © 2026 PLANORA
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <div class="topbar-label">YOUR EVENT MANAGEMENT SPACE</div>
+    <div class="profile">
+      <div class="avatar">O</div>
+      <span>Organizer</span>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+    <h1>Welcome back, Organizer 👋</h1>
+    <div class="subtitle">Here's what's happening with your events today.</div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-top">
+          Total Events <div class="stat-icon">▣</div>
+        </div>
+        <div class="stat-number" id="totalEvents">0</div>
+        <div class="stat-note">Events created by you</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          Total Registrations <div class="stat-icon">♙</div>
+        </div>
+        <div class="stat-number" id="totalRegistrations">0</div>
+        <div class="stat-note">Across all your events</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          Upcoming Events <div class="stat-icon">◷</div>
+        </div>
+        <div class="stat-number" id="upcomingEvents">0</div>
+        <div class="stat-note">Events scheduled ahead</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h2>Recent Events</h2>
+        <button class="btn btn-secondary" onclick="showPage('events')">View All</button>
+      </div>
+      <div id="recentEvents"></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="hidden">
+    <div class="panel-heading">
+      <div>
+        <h1>My Events</h1>
+        <div class="subtitle">Create and manage all your events.</div>
+      </div>
+      <button class="btn" onclick="showPage('create')">+ Create Event</button>
+    </div>
+    <div id="allEvents" class="event-grid"></div>
+  </section>
+
+  <!-- CREATE EVENT -->
+  <section id="create" class="hidden">
+    <h1>Create New Event</h1>
+    <div class="subtitle">Fill in the details to publish your event in your workspace.</div>
+
+    <div class="panel">
+      <form id="eventForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Event Name *</label>
+            <input id="eventName" placeholder="e.g. Annual Tech Fest" required>
+          </div>
+
+          <div class="field">
+            <label>Event Date *</label>
+            <input type="date" id="eventDate" required>
+          </div>
+
+          <div class="field">
+            <label>Venue *</label>
+            <input id="eventVenue" placeholder="e.g. Main Auditorium" required>
+          </div>
+
+          <div class="field">
+            <label>Registration Fee (₹)</label>
+            <input type="number" id="eventFee" min="0" value="0">
+          </div>
+
+          <div class="field full">
+            <label>Event Description</label>
+            <textarea id="eventDescription" placeholder="Tell students what this event is about..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Create Event</button>
+          <button class="btn btn-secondary" type="button" onclick="showPage('dashboard')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- REGISTRATIONS -->
+  <section id="registrations" class="hidden">
+    <h1>Registrations</h1>
+    <div class="subtitle">View participant registrations across all your events.</div>
+    <div class="panel">
+      <div class="table-wrap" id="allRegistrations"></div>
+    </div>
+  </section>
+
+  <!-- EVENT DETAILS -->
+  <section id="details" class="hidden">
+    <button class="btn btn-secondary back-btn" onclick="showPage('events')">← Back to Events</button>
+    <div id="eventDetails"></div>
+  </section>
+
+  <div class="footer">© 2026 PLANORA. Every Event. Perfectly Planned.</div>
+</main>
+</div>
+
+<script>
+const EVENTS_KEY = "ef_events";
+const REG_KEY = "ef_registrations";
+
+let events = JSON.parse(localStorage.getItem(EVENTS_KEY) || "[]");
+let registrations = JSON.parse(localStorage.getItem(REG_KEY) || "[]");
+
+function saveData() {
+  localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+  localStorage.setItem(REG_KEY, JSON.stringify(registrations));
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function showPage(page, button) {
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  if (page === "dashboard") renderDashboard();
+  if (page === "events") renderEvents();
+  if (page === "registrations") renderRegistrations();
+}
+
+function renderDashboard() {
+  const total = registrations.length;
+  const upcoming = events.filter(event => event.date >= today()).length;
+
+  document.getElementById("totalEvents").textContent = events.length;
+  document.getElementById("totalRegistrations").textContent = total;
+  document.getElementById("upcomingEvents").textContent = upcoming;
+
+  const container = document.getElementById("recentEvents");
+
+  if (!events.length) {
+    container.innerHTML = `<div class="empty">
+      <div class="empty-icon">▣</div>
+      <h3>No events yet</h3>
+      <p>Create your first event to get started.</p>
+      <button class="btn" onclick="showPage('create')">+ Create Your First Event</button>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="event-grid">
+    ${events.slice(-4).reverse().map(eventCard).join("")}
+  </div>`;
+}
+
+function eventCard(event) {
+  const count = registrations.filter(r => r.eventId === event.id).length;
+  return `
+    <div class="event-card">
+      <div class="event-cover">✦</div>
+      <span class="badge">${event.date >= today() ? "Upcoming" : "Past Event"}</span>
+      <h3>${escapeHTML(event.name)}</h3>
+      <div class="event-meta">
+        ◷ ${escapeHTML(event.date)}<br>
+        ⌖ ${escapeHTML(event.venue)}<br>
+        ♙ ${count} registrations
+      </div>
+      <div class="event-actions">
+        <button class="small-btn" onclick="viewEvent('${event.id}')">View Event</button>
+        <button class="small-btn delete" onclick="deleteEvent('${event.id}')">Delete</button>
+      </div>
+    </div>`;
+}
+
+function renderEvents() {
+  const container = document.getElementById("allEvents");
+  container.innerHTML = events.length
+    ? events.slice().reverse().map(eventCard).join("")
+    : `<div class="panel empty" style="grid-column:1/-1">
+        <div class="empty-icon">▣</div>
+        <h3>No events created</h3>
+        <p>Your events will appear here.</p>
+        <button class="btn" onclick="showPage('create')">Create Event</button>
+      </div>`;
+}
+
+function today() {
+  const date = new Date();
+  const offset = date.getTimezoneOffset();
+  return new Date(date.getTime() - offset * 60000).toISOString().slice(0,10);
+}
+
+document.getElementById("eventForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const event = {
+    id: Date.now().toString(),
+    name: document.getElementById("eventName").value.trim(),
+    date: document.getElementById("eventDate").value,
+    venue: document.getElementById("eventVenue").value.trim(),
+    fee: Number(document.getElementById("eventFee").value) || 0,
+    description: document.getElementById("eventDescription").value.trim()
+  };
+
+  events.push(event);
+  saveData();
+  this.reset();
+  document.getElementById("eventFee").value = 0;
+
+  alert("Your event has been created successfully!");
+  showPage("events");
+});
+
+function viewEvent(id) {
+  const event = events.find(e => e.id === id);
+  if (!event) return;
+
+  const people = registrations.filter(r => r.eventId === id);
+
+  document.getElementById("eventDetails").innerHTML = `
+    <div class="panel">
+      <span class="badge">EVENT DETAILS</span>
+      <h1 style="margin-top:15px">${escapeHTML(event.name)}</h1>
+      <p style="color:var(--muted);font-size:13px">${escapeHTML(event.description || "No description provided.")}</p>
+
+      <div class="detail-info">
+        <div class="detail-box"><small>Event Date</small><strong>${escapeHTML(event.date)}</strong></div>
+        <div class="detail-box"><small>Venue</small><strong>${escapeHTML(event.venue)}</strong></div>
+        <div class="detail-box"><small>Registration Fee</small><strong>₹${event.fee}</strong></div>
+      </div>
+
+      <div class="panel-heading">
+        <h2>Participants (${people.length})</h2>
+        <button class="btn" onclick="registerForEvent('${event.id}')">+ Add Registration</button>
+      </div>
+
+      ${people.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
+            <tbody>${people.map(p => `
+              <tr>
+                <td>${escapeHTML(p.name)}</td>
+                <td>${escapeHTML(p.email)}</td>
+                <td>${escapeHTML(p.phone)}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>` : `<div class="empty">No participants registered yet.</div>`}
+    </div>`;
+
+  showPage("details");
+}
+
+function registerForEvent(id) {
+  const name = prompt("Enter participant name:");
+  if (!name || !name.trim()) return;
+
+  const email = prompt("Enter participant email:");
+  if (!email || !email.trim()) return;
+
+  const phone = prompt("Enter participant phone number:");
+  if (!phone || !phone.trim()) return;
+
+  registrations.push({
+    id: Date.now().toString(),
+    eventId: id,
+    name: name.trim(),
+    email: email.trim(),
+    phone: phone.trim()
+  });
+
+  saveData();
+  viewEvent(id);
+}
+
+function deleteEvent(id) {
+  if (!confirm("Are you sure you want to delete this event and its registrations?")) return;
+
+  events = events.filter(e => e.id !== id);
+  registrations = registrations.filter(r => r.eventId !== id);
+  saveData();
+  renderEvents();
+  renderDashboard();
+}
+
+function renderRegistrations() {
+  const container = document.getElementById("allRegistrations");
+
+  if (!registrations.length) {
+    container.innerHTML = `<div class="empty">No registrations available yet.</div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr><th>Participant</th><th>Email</th><th>Phone</th><th>Event</th></tr>
+      </thead>
+      <tbody>
+        ${registrations.map(r => {
+          const event = events.find(e => e.id === r.eventId);
+          return `<tr>
+            <td>${escapeHTML(r.name)}</td>
+            <td>${escapeHTML(r.email)}</td>
+            <td>${escapeHTML(r.phone)}</td>
+            <td>${escapeHTML(event ? event.name : "Deleted Event")}</td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>`;
+}
+
+renderDashboard();
+</script>
+</body>
+</html>
